@@ -26,6 +26,15 @@ echo "→ vercel-labs/agent-skills (design-relevant skills)"
 npx --yes skills add vercel-labs/agent-skills -g \
   -s web-design-guidelines,react-best-practices,composition-patterns,react-view-transitions,react-native-skills -y
 
+echo "→ Nutlope/hallmark (anti-AI-slop tasarim dili, 21 tema + 58 slop kapisi)"
+npx --yes skills add Nutlope/hallmark -g -s hallmark -y
+
+echo "→ nextlevelbuilder/ui-ux-pro-max-skill (UI/UX zekasi + design-system + slides + banner)"
+npx --yes skills add nextlevelbuilder/ui-ux-pro-max-skill -g --all
+
+echo "→ anthropics/skills (frontend-design, canvas-design, theme-factory)"
+npx --yes skills add anthropics/skills -g -s frontend-design,canvas-design,theme-factory -y
+
 echo "→ superdesign (bundled mockup-first workflow) + /tasarim router"
 mkdir -p "$HOME/.claude/skills/superdesign" "$HOME/.claude/commands"
 cp -R "$SCRIPT_DIR/skills/superdesign/." "$HOME/.claude/skills/superdesign/"

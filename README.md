@@ -28,19 +28,32 @@ Requirements: [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Nod
 
 ## The `/tasarim` Router (the whole point)
 
-`/tasarim` is a slash command that turns the agent into a **design router**. You describe the task; it reads the brief, classifies it (new build / redesign / critique / animation / brand / image-gen / mockup-first), then **auto-invokes the most fitting skill(s)** and chains a style skill with a polish/animation skill when useful.
+`/tasarim` is a slash command that turns the agent into a **design director**. It does **not** jump straight to output. It runs a short intake first, then activates the right skills in sequence.
 
 ```
-You:  /tasarim redesign my login page, make it feel premium
-Agent: → redesign-skill (audit-first rebuild)
-       → soft-skill (high-end agency feel)
-       → web-design-guidelines (compliance pass)
-       [does the work]
+Step 0  What are we making?     web page · app screen · document/template ·
+                                improvement · layer (animation/responsive/PWA) · brand
+Step 1  Brief                   2 questions at a time, tailored to the job type
+Step 2  Standardisation gate    pull the EXISTING design system (components, variants,
+                                colour tokens, required states) and design against it
+Step 3  Produce                 1 primary + at most 1 complementary skill
+Step 4  Hand off + iterate      animation · responsive · PWA · dark mode · audit · polish
 ```
 
-No need to memorize skill names — that's the router's job.
+**Why Step 2 exists.** The most common failure is not ugly output — it is output that ignores the design system already in the codebase. The gate forces the agent to enumerate existing components and their variants (e.g. a Button with 6 variants × 4 sizes), the colour tokens, and the required states (hover, `focus-visible`, `disabled`, `aria-invalid`, dark mode) *before* designing anything new. New components must be justified.
 
----
+```
+You:   /tasarim
+Agent: "What are we making?"  → app screen
+       "Which screen, and where does it come from?" → exam results, pull from codebase
+       [Step 2] "Here is what already exists: Button(6×4), Card, Table, Badge…
+                 tokens: primary/destructive/muted/ring… I will use these."
+       → ui-styling (build) → impeccable (polish)
+       "Next: animation? responsive? dark mode?"
+```
+
+It covers more than web UI: landing pages, product screens, **quote/proposal templates, reports, decks, certificates**, redesigns, audits, animation passes, responsive work, PWA, and brand identity.
+
 
 ## What's Inside — Every Skill Explained
 
@@ -97,6 +110,25 @@ No need to memorize skill names — that's the router's job.
 
 ---
 
+
+### 🆕 Added in v2
+
+| Skill | What it does |
+|---|---|
+| **hallmark** | Anti-AI-slop design language from Together AI. Picks a macrostructure, dresses it in one of 21 themes, runs a 6-axis self-critique plus 58 slop gates. Four verbs: build, `audit`, `redesign`, `study`. |
+| **ui-ux-pro-max** | UI/UX intelligence for product interfaces: 79 styles, 192 palettes, 74 font pairings, 119 UX guidelines, 25 chart types, 22 stacks. |
+| **ui-styling** | shadcn/ui + Tailwind implementation — the build layer for app screens. |
+| **design-system** | Three-layer token architecture (primitive → semantic → component). |
+| **slides** / **banner-design** / **brand** | Decks, banners, brand voice and identity. |
+| **frontend-design** | Anthropic's production-grade frontend skill. |
+| **canvas-design** | Static visual art as `.png` / `.pdf` — posters, certificates, proposal layouts. |
+| **theme-factory** | Apply a theme to slides, docs, reports, HTML pages. 10 presets or generate one. |
+| **design-shotgun** | Generate several variants, open a comparison board, collect feedback. |
+| **design-consultation** | Research the landscape and propose a complete design system with font/colour previews. |
+| **design-review** | Designer's-eye QA on a live site — finds and fixes visual inconsistency. |
+
+---
+
 ## Credits
 
 This pack curates and installs skills authored by:
@@ -104,6 +136,9 @@ This pack curates and installs skills authored by:
 - **[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)** — the entire taste pack (taste, soft, minimalist, brutalist, gpt-taste, redesign, brandkit, output, imagegen-web/mobile, image-to-code, stitch). ⭐ huge thanks.
 - **[pbakaus/impeccable](https://github.com/pbakaus/impeccable)** — the impeccable design language.
 - **[pproenca/dot-skills](https://github.com/pproenca/dot-skills)** — emilkowal-animations (based on Emil Kowalski's [animations.dev](https://animations.dev)).
+- **[Nutlope/hallmark](https://github.com/Nutlope/hallmark)** — the hallmark design language (Together AI).
+- **[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** — UI/UX intelligence pack.
+- **[anthropics/skills](https://github.com/anthropics/skills)** — frontend-design, canvas-design, theme-factory.
 - **[vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)** — web-design-guidelines, react-best-practices, composition-patterns, react-view-transitions, react-native-skills.
 
 All third-party skills are installed from their original repositories and **retain their own licenses**. This repository does **not** redistribute their files — it only references and installs them. If you are an author and want a change, please open an issue.
